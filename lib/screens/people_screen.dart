@@ -6,6 +6,7 @@ import '../cubit/people_cubit.dart';
 import '../cubit/people_state.dart';
 import '../widgets/person_tile.dart';
 import 'person_details_screen.dart';
+import 'settings_screen.dart';
 
 class PeopleScreen extends StatelessWidget {
   const PeopleScreen({super.key});
@@ -29,12 +30,13 @@ class PeopleScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Settings coming in Part 4'),
-                ),
-              );
-            },
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const SettingsScreen(),
+    ),
+  );
+},
           ),
         ],
       ),

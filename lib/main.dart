@@ -1,19 +1,40 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'data/people_api.dart';
 import 'cubit/people_cubit.dart';
+import 'cubit/settings_cubit.dart';
+import 'cubit/settings_state.dart';
+import 'data/people_api.dart';
+import 'data/settings_store.dart';
 import 'screens/people_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final prefs = await SharedPreferences.getInstance();
+  final settingsStore = SettingsStore(prefs);
+
   runApp(
-    RepositoryProvider(
-      create: (_) => PeopleApi(),
-      child: BlocProvider(
-        create: (context) =>
-            PeopleCubit(context.read<PeopleApi>())..load(),
-        child: const PeopleBookApp(),
+    RepositoryProvider.value(
+      value: settingsStore,
+      child: RepositoryProvider(
+        create: (_) => PeopleApi(),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => SettingsCubit(settingsStore),
+            ),
+            BlocProvider(
+              create: (context) => PeopleCubit(
+                context.read<PeopleApi>(),
+                settingsStore,
+              )..load(),
+            ),
+          ],
+          child: const PeopleBookApp(),
+        ),
       ),
     ),
   );
@@ -24,14 +45,32 @@ class PeopleBookApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'People Book',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.blue,
-        useMaterial3: true,
-      ),
-      home: const PeopleScreen(),
+    return BlocBuilder<SettingsCubit, Settings>(
+      builder: (context, settings) {
+        return BlocListener<SettingsCubit, Settings>(
+          listener: (context, state) {
+            context.read<PeopleCubit>().load();
+          },
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'People Book',
+            theme: ThemeData(
+              colorSchemeSeed: Colors.blue,
+              brightness: Brightness.light,
+              useMaterial3: true,
+            ),
+            darkTheme: ThemeData(
+              colorSchemeSeed: Colors.blue,
+              brightness: Brightness.dark,
+              useMaterial3: true,
+            ),
+            themeMode: settings.darkMode
+                ? ThemeMode.dark
+                : ThemeMode.light,
+            home: const PeopleScreen(),
+          ),
+        );
+      },
     );
   }
 }
