@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:convert';
 
@@ -16,15 +15,13 @@ class ApiException implements Exception {
 }
 
 class PeopleApi {
-  PeopleApi({http.Client? client})
-      : _client = client ?? http.Client();
+  PeopleApi({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
 
   static const _host = 'randomuser.me';
 
-  static const _fields =
-      'name,location,email,login,dob,phone,id,picture,nat';
+  static const _fields = 'name,location,email,login,dob,phone,id,picture,nat';
 
   Future<PeoplePage> getPeople({
     required String seed,
@@ -50,13 +47,10 @@ class PeopleApi {
           .timeout(const Duration(seconds: 10));
 
       if (response.statusCode != 200) {
-        throw ApiException(
-          'Server answered ${response.statusCode}',
-        );
+        throw ApiException('Server answered ${response.statusCode}');
       }
 
-      final json =
-          jsonDecode(response.body) as Map<String, dynamic>;
+      final json = jsonDecode(response.body) as Map<String, dynamic>;
 
       if (json['error'] case final String message) {
         throw ApiException(message);
@@ -66,17 +60,13 @@ class PeopleApi {
     } on ApiException {
       rethrow;
     } on TimeoutException {
-      throw const ApiException(
-        'The request took too long. Please try again.',
-      );
+      throw const ApiException('The request took too long. Please try again.');
     } on http.ClientException {
       throw const ApiException(
         'Unable to connect to the server. Check your internet connection.',
       );
     } on FormatException {
-      throw const ApiException(
-        'The server returned invalid data.',
-      );
+      throw const ApiException('The server returned invalid data.');
     }
   }
 }

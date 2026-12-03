@@ -1,4 +1,3 @@
-
 import 'person.dart';
 
 class PeoplePage {
@@ -18,9 +17,7 @@ class PeoplePage {
 
     return PeoplePage(
       people: results
-          .map((person) => Person.fromJson(
-                person as Map<String, dynamic>,
-              ))
+          .map((person) => Person.fromJson(person as Map<String, dynamic>))
           .toList(),
       seed: info['seed'] as String,
       page: info['page'] as int,

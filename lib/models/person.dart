@@ -1,4 +1,3 @@
-
 class Person {
   const Person({
     required this.uuid,
@@ -42,8 +41,7 @@ class Person {
   factory Person.fromJson(Map<String, dynamic> json) {
     final name = json['name'] as Map<String, dynamic>;
     final location = json['location'] as Map<String, dynamic>;
-    final coordinates =
-        location['coordinates'] as Map<String, dynamic>;
+    final coordinates = location['coordinates'] as Map<String, dynamic>;
     final picture = json['picture'] as Map<String, dynamic>;
     final dob = json['dob'] as Map<String, dynamic>;
     final login = json['login'] as Map<String, dynamic>;
@@ -66,6 +64,48 @@ class Person {
       latitude: double.parse(coordinates['latitude'] as String),
       longitude: double.parse(coordinates['longitude'] as String),
       idValue: id['value'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'uuid': uuid,
+      'first_name': firstName,
+      'last_name': lastName,
+      'email': email,
+      'phone': phone,
+      'city': city,
+      'country': country,
+      'postcode': postcode,
+      'nat': nat,
+      'age': age,
+      'thumbnail': thumbnail,
+      'picture': picture,
+      'birthday': birthday.toIso8601String(),
+      'latitude': latitude,
+      'longitude': longitude,
+      'id_value': idValue,
+    };
+  }
+
+  factory Person.fromMap(Map<String, dynamic> map) {
+    return Person(
+      uuid: map['uuid'] as String,
+      firstName: map['first_name'] as String,
+      lastName: map['last_name'] as String,
+      email: map['email'] as String,
+      phone: map['phone'] as String,
+      city: map['city'] as String,
+      country: map['country'] as String,
+      postcode: map['postcode'] as String,
+      nat: map['nat'] as String,
+      age: map['age'] as int,
+      thumbnail: map['thumbnail'] as String,
+      picture: map['picture'] as String,
+      birthday: DateTime.parse(map['birthday'] as String),
+      latitude: (map['latitude'] as num).toDouble(),
+      longitude: (map['longitude'] as num).toDouble(),
+      idValue: map['id_value'] as String?,
     );
   }
 }

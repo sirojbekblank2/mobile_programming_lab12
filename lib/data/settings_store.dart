@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsStore {
@@ -13,16 +12,13 @@ class SettingsStore {
 
   bool get darkMode => _prefs.getBool(_kDarkMode) ?? false;
 
-  Future<void> setDarkMode(bool value) =>
-      _prefs.setBool(_kDarkMode, value);
+  Future<void> setDarkMode(bool value) => _prefs.setBool(_kDarkMode, value);
 
   int get pageSize => _prefs.getInt(_kPageSize) ?? 20;
 
-  Future<void> setPageSize(int value) =>
-      _prefs.setInt(_kPageSize, value);
+  Future<void> setPageSize(int value) => _prefs.setInt(_kPageSize, value);
 
-  List<String> get nationalities =>
-      _prefs.getStringList(_kNationalities) ?? [];
+  List<String> get nationalities => _prefs.getStringList(_kNationalities) ?? [];
 
   Future<void> setNationalities(List<String> value) =>
       _prefs.setStringList(_kNationalities, value);
@@ -34,15 +30,13 @@ class SettingsStore {
       return existing;
     }
 
-    final newSeed =
-        DateTime.now().millisecondsSinceEpoch.toString();
+    final newSeed = DateTime.now().millisecondsSinceEpoch.toString();
 
     await _prefs.setString(_kSeed, newSeed);
     return newSeed;
   }
 
-  Future<void> setSeed(String value) =>
-      _prefs.setString(_kSeed, value);
+  Future<void> setSeed(String value) => _prefs.setString(_kSeed, value);
 
   Future<void> reset() async {
     await _prefs.remove(_kDarkMode);

@@ -1,4 +1,3 @@
-
 class Settings {
   const Settings({
     required this.darkMode,

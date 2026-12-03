@@ -1,11 +1,12 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'cubit/favourites_cubit.dart';
 import 'cubit/people_cubit.dart';
 import 'cubit/settings_cubit.dart';
 import 'cubit/settings_state.dart';
+import 'data/favourites_db.dart';
 import 'data/people_api.dart';
 import 'data/settings_store.dart';
 import 'screens/people_screen.dart';
@@ -15,22 +16,23 @@ Future<void> main() async {
 
   final prefs = await SharedPreferences.getInstance();
   final settingsStore = SettingsStore(prefs);
+  final favouritesDb = await FavouritesDb.open();
 
   runApp(
     RepositoryProvider.value(
-      value: settingsStore,
+      value: favouritesDb,
       child: RepositoryProvider(
         create: (_) => PeopleApi(),
         child: MultiBlocProvider(
           providers: [
+            BlocProvider(create: (_) => SettingsCubit(settingsStore)),
             BlocProvider(
-              create: (_) => SettingsCubit(settingsStore),
+              create: (context) =>
+                  FavouritesCubit(context.read<FavouritesDb>())..load(),
             ),
             BlocProvider(
-              create: (context) => PeopleCubit(
-                context.read<PeopleApi>(),
-                settingsStore,
-              )..load(),
+              create: (context) =>
+                  PeopleCubit(context.read<PeopleApi>(), settingsStore)..load(),
             ),
           ],
           child: const PeopleBookApp(),
@@ -64,9 +66,7 @@ class PeopleBookApp extends StatelessWidget {
               brightness: Brightness.dark,
               useMaterial3: true,
             ),
-            themeMode: settings.darkMode
-                ? ThemeMode.dark
-                : ThemeMode.light,
+            themeMode: settings.darkMode ? ThemeMode.dark : ThemeMode.light,
             home: const PeopleScreen(),
           ),
         );

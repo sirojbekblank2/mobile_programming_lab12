@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -50,18 +49,9 @@ class SettingsScreen extends StatelessWidget {
                 },
                 child: const Column(
                   children: [
-                    RadioListTile<int>(
-                      title: Text('10 people'),
-                      value: 10,
-                    ),
-                    RadioListTile<int>(
-                      title: Text('20 people'),
-                      value: 20,
-                    ),
-                    RadioListTile<int>(
-                      title: Text('50 people'),
-                      value: 50,
-                    ),
+                    RadioListTile<int>(title: Text('10 people'), value: 10),
+                    RadioListTile<int>(title: Text('20 people'), value: 20),
+                    RadioListTile<int>(title: Text('50 people'), value: 50),
                   ],
                 ),
               ),
@@ -69,23 +59,19 @@ class SettingsScreen extends StatelessWidget {
 
               const ListTile(
                 title: Text('Nationalities'),
-                subtitle: Text(
-                  'Select none to include all nationalities',
-                ),
+                subtitle: Text('Select none to include all nationalities'),
               ),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
                 children: _codes.map((code) {
-                  final selected =
-                      settings.nationalities.contains(code);
+                  final selected = settings.nationalities.contains(code);
 
                   return FilterChip(
                     label: Text(code),
                     selected: selected,
                     onSelected: (value) {
-                      final updated =
-                          List<String>.from(settings.nationalities);
+                      final updated = List<String>.from(settings.nationalities);
 
                       if (value) {
                         updated.add(code);
@@ -106,9 +92,7 @@ class SettingsScreen extends StatelessWidget {
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Settings reset'),
-                      ),
+                      const SnackBar(content: Text('Settings reset')),
                     );
                   }
                 },

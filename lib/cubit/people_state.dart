@@ -1,4 +1,3 @@
-
 import '../models/person.dart';
 
 sealed class PeopleState {
